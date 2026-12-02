@@ -25,7 +25,7 @@
 <body>
 
 <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: November 7, 2026</p>
+    <p class="updated">Last updated: December 2, 2026</p>
 
     <p>This Privacy Policy explains what information the <strong>Country Days Tracker</strong> app (the "Service")
       touches, and what they
@@ -87,8 +87,8 @@
       <li><strong>Android:</strong> the app’s data is included in Android Auto Backup to your Google
         account, under Google’s terms; we never see it.</li>
     </ul>
-    <p>You can turn these backups off in your device settings. You can also export your trips as a
-      CSV file and keep it wherever you like (see <a href="#export">section 6</a>).</p>
+    <p>You can turn these backups off in your device settings. You can also export your trips as
+      CSV and keep them wherever you like (see <a href="#export">section 6</a>).</p>
 
     <h2 id="purchases">4. Purchases</h2>
     <p>Country Days Tracker Pro (Monthly, Yearly, Lifetime) is sold through the <strong>Apple App Store</strong>
@@ -104,7 +104,10 @@
     <p>Country Days Tracker works offline: your trips, trackers and day counts are computed and kept on the
       device, there is no server of ours and no remote configuration. The app does talk to the
       following services. Each acts as a processor for the purpose named, and none of them is sent your
-      trips, countries, dates, notes, tracker names or location.</p>
+      trips, countries, dates, notes or tracker names - the app never reads your location. Like any
+      service reached over the internet, they see the IP address the app connects from, and Firebase
+      Analytics derives an approximate location from it - the country and city - for its
+      statistics.</p>
     <ul>
       <li><strong>Purchases - RevenueCat.</strong> To verify and restore Country Days Tracker Pro, the app sends
         the store’s purchase receipt and an anonymous RevenueCat identifier to RevenueCat
@@ -122,8 +125,7 @@
       <li><strong>Measuring ads - Meta.</strong> So that we can tell whether an ad on Facebook or Instagram
         brought an install or a purchase, the app includes Meta’s SDK, which reports the install and
         purchases in the app to Meta. On iPhone it uses the advertising identifier (IDFA) <strong>only
-        if you tap Allow</strong> on the system tracking question; if you decline, Meta receives only
-        Apple’s anonymous, aggregated install counts. On Android it can use the advertising ID, which you
+        if you tap Allow</strong> on the system tracking question; if you decline, the install and purchases are still reported, without the IDFA. On Android it can use the advertising ID, which you
         can reset or delete in the Android settings (Privacy → Ads). The app shows no ads
         (<a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta’s privacy policy</a>).</li>
       <li><strong>Apple and Google</strong> run the store’s purchase flow under their own terms.</li>
@@ -133,11 +135,11 @@
       involved, and you can switch them off in the app or in your device settings.</p>
 
     <h2 id="export">6. CSV export and sharing</h2>
-    <p>When you export your trips, the app writes a CSV file on your device - the country, dates,
-      day count and note of every trip - and hands it to the system share sheet. Where it goes - your
-      accountant, a lawyer, your own files - is entirely your choice, and the app neither sees nor
-      records the destination. Treat that file as you would any document with your travel
-      history in it.</p>
+    <p>When you export your trips, the app hands the trip log to the system share sheet as CSV
+      text - the country, dates, day count and note of every trip. Where it goes - an email to your
+      accountant, a lawyer, a note or your own files - is entirely your choice, and the app neither
+      sees nor records the destination. Treat it as you would any document with your travel history
+      in it.</p>
 
     <h2 id="children">7. Children</h2>
     <p>Country Days Tracker is not directed to children under 13 (or under 16 in the European Economic Area),
