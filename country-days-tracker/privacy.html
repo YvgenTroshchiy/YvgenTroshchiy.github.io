@@ -34,9 +34,9 @@
 
     <p class="callout">In short: Country Days Tracker has no accounts and no sign-in, shows no ads, and never reads your
       location. Your trips, trackers and notes stay on your device and are never sent anywhere.
-      Purchases are handled by Apple and Google. The app does use three third-party services - for
-      purchases, for anonymous usage statistics and crash reports, and for measuring which ads brought
-      an install - described in <a href="#network">section 5</a>. None of them receives your trips,
+      Purchases are handled by Apple and Google. The app does use third-party services - for
+      purchases, for anonymous usage statistics and crash reports, for measuring which ads brought
+      an install, and for checking for updates - described in <a href="#network">section 5</a>. None of them receives your trips,
       countries, notes or tracker names, and we do not sell anyone’s data.</p>
 
     <div class="toc">
@@ -61,14 +61,15 @@
       trips, trackers, countries, dates and notes - to us or to anyone else. The only data that leaves the
       device is the technical and usage data in <a href="#network">section 5</a>. It does <strong>not use GPS, does not run in the background to log where you
       are</strong>, and does not ask for location access: every trip in the app is one you typed in
-      yourself. We do not know who you are, where you travel or which rules you track, and none of the services in
-      section 5 is given that information.</p>
+      yourself. We do not know who you are or where you travel, and none of the services in section 5 is given
+      that information.</p>
 
     <h2 id="device">2. What stays on your device</h2>
     <p>Everything you enter in Country Days Tracker is stored locally on your phone or tablet:</p>
     <ul>
       <li>your trips - the country, the entry and exit dates, and any note you add;</li>
       <li>your rule trackers and their settings (countries, limit, window, counting);</li>
+      <li>what you answer when you set the app up - your passports, residence permits and home country;</li>
       <li>app preferences such as the theme, the color and the language;</li>
       <li>whether you have bought Country Days Tracker Pro, cached so that the app works offline.</li>
     </ul>
@@ -91,7 +92,7 @@
       CSV and keep them wherever you like (see <a href="#export">section 6</a>).</p>
 
     <h2 id="purchases">4. Purchases</h2>
-    <p>Country Days Tracker Pro (Monthly, Yearly, Lifetime) is sold through the <strong>Apple App Store</strong>
+    <p>Country Days Tracker Pro (auto-renewing subscriptions and a one-time Lifetime purchase) is sold through the <strong>Apple App Store</strong>
       and <strong>Google Play</strong>. Apple or Google process the payment; we never receive your
       name, email address or payment card details. The store tells the app whether a purchase is
       active, and the app keeps that status on the device. To check and restore purchases across
@@ -102,9 +103,10 @@
 
     <h2 id="network">5. Network use and third-party services</h2>
     <p>Country Days Tracker works offline: your trips, trackers and day counts are computed and kept on the
-      device, there is no server of ours and no remote configuration. The app does talk to the
-      following services. Each acts as a processor for the purpose named, and none of them is sent your
-      trips, countries, dates, notes or tracker names - the app never reads your location. Like any
+      device, and there is no server of ours. The app does talk to the following services. RevenueCat and
+      Google Firebase process data for us, for the purpose named; Meta, and Apple and Google as the
+      app stores, also use what they receive under their own policies. None of them is sent your
+      trips, the countries you visit, dates, notes or tracker names - the app never reads your location. Like any
       service reached over the internet, they see the IP address the app connects from, and Firebase
       Analytics derives an approximate location from it - the country and city - for its
       statistics.</p>
@@ -112,12 +114,19 @@
       <li><strong>Purchases - RevenueCat.</strong> To verify and restore Country Days Tracker Pro, the app sends
         the store’s purchase receipt and an anonymous RevenueCat identifier to RevenueCat
         (<a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">privacy policy</a>).
-        It is not linked to your name or email, which we do not have.</li>
+        It is not linked to your name or email, which we do not have. RevenueCat also receives the
+        identifier Firebase Analytics gives the install, so that a purchase can be matched to the same
+        install’s statistics, and, on iPhone and iPad, Apple’s AdServices attribution token, which
+        tells us whether an ad on the App Store brought the install. That token does not use the
+        advertising identifier.</li>
       <li><strong>Usage statistics and crash reports - Google Firebase Analytics and Crashlytics.</strong>
         The app records anonymous events - which screen is opened, which plan is selected on the
-        paywall and whether a purchase finished, which preset rule type or setting is chosen - and, if
-        the app crashes, a crash report with the technical stack, the device model, the operating
-        system and app version, the app language and the anonymous RevenueCat identifier. We use them
+        paywall and whether a purchase finished, which preset rule type or setting is chosen, and what is answered during setup as a count or a
+        category: how you track days now, whether miscounted days ever caused you trouble, how many
+        passports and residence permits you have (never which), and whether you have one home or move
+        around. If the app crashes or runs into an error, it sends a report with the technical stack,
+        the device model, the operating system and app version, the device and app language, on iOS the
+        country of your App Store account, and the anonymous RevenueCat identifier. We use them
         to find bugs and to see which parts of the app are used. They are collected without the
         advertising identifier, are not used for advertising and do not contain anything you typed
         (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy</a>).
@@ -128,6 +137,12 @@
         if you tap Allow</strong> on the system tracking question; if you decline, the install and purchases are still reported, without the IDFA. On Android it can use the advertising ID, which you
         can reset or delete in the Android settings (Privacy → Ads). The app shows no ads
         (<a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta’s privacy policy</a>).</li>
+      <li><strong>Update checks - Google Firebase Remote Config, Apple and Google Play.</strong> To know
+        whether the version you run still works, the app reads the oldest supported version and a
+        store link from Firebase Remote Config. The request carries a random Firebase identifier of
+        the install, the app and operating system version, and the device’s language, region and time
+        zone. On iPhone and iPad the app also asks Apple’s public App Store lookup for the current
+        version, naming only the app itself; on Android it asks the Google Play app on your device.</li>
       <li><strong>Apple and Google</strong> run the store’s purchase flow under their own terms.</li>
     </ul>
     <p>Reminders the app posts - for example when a limit is approaching - are local notifications,
